@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Gülten · Software Engineer</title>
+<meta name="description" content="Portfolio of Abdullah Gülten, Software Engineering student at the Amsterdam University of Applied Sciences, focused on backend and cloud.">
+<meta property="og:title" content="Abdullah Gülten · Software Engineer">
+<meta property="og:description" content="Software Engineering student (HvA) focused on backend and cloud. Looking for an internship from February 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1b1f24;
+    --muted: #5b6472;
+    --line: #e3e6ea;
+    --accent: #2f5d7c;
+    --accent-soft: #e8f0f6;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1418;
+      --card: #161d23;
+      --text: #e7ebef;
+      --muted: #9aa5b1;
+      --line: #26313a;
+      --accent: #7fb3d6;
+      --accent-soft: #1c2a35;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 16px; line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .name { font-weight: 700; text-decoration: none; color: var(--text); }
+  nav .links a { margin-left: 20px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav .links a:hover { color: var(--accent); }
+
+  header { padding: 72px 0 48px; }
+  header h1 { font-size: clamp(34px, 6vw, 50px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.5px; }
+  header .role { font-size: 20px; color: var(--accent); font-weight: 600; margin: 0 0 18px; }
+  header p.intro { max-width: 640px; color: var(--muted); font-size: 17px; margin: 0 0 26px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1418; } }
+  .btn:hover { filter: brightness(1.06); }
+
+  section { padding: 40px 0; }
+  h2 { font-size: 26px; margin: 0 0 22px; letter-spacing: -0.2px; }
+
+  .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin-bottom: 22px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
+  .project h3 { margin: 0 0 4px; font-size: 21px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .project p { margin: 0 0 10px; }
+  .project ul { margin: 0 0 14px; padding-left: 18px; }
+  .project li { margin-bottom: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--accent-soft); color: var(--accent); font-size: 13px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+  .shot { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+  .shot-placeholder { width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; border: 2px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 14px; padding: 12px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .skill h4 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+  .skill p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .about p { margin: 0 0 12px; }
+  .timeline div { padding: 0 0 14px 16px; border-left: 2px solid var(--line); position: relative; }
+  .timeline div::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .timeline strong { display: block; }
+  .timeline span { color: var(--muted); font-size: 14px; }
+
+  footer { padding: 48px 0 60px; border-top: 1px solid var(--line); margin-top: 20px; }
+  footer h2 { margin-bottom: 10px; }
+  footer p { color: var(--muted); margin: 0 0 18px; }
+
+  @media (max-width: 760px) {
+    .project, .about { grid-template-columns: 1fr; }
+    .project .media { order: -1; }
+    nav .links a { margin-left: 14px; }
+    nav .links a.hide-sm { display: none; }
+    header { padding: 48px 0 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Abdullah Gülten</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <h1>Abdullah Gülten</h1>
+    <p class="role">Software Engineer · Backend &amp; Cloud</p>
+    <p class="intro">Software Engineering student at the Amsterdam University of Applied Sciences (HvA). I build backends, APIs and internal tools, and deploy them to Microsoft Azure with Terraform and CI/CD pipelines. Looking for an internship from February 2027.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">View my projects</a>
+      <a class="btn" href="Abdullah_Gulten_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/abdullah-g%C3%BClten-53874833b/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div>
+        <span class="badge">Real client · Team of 4</span>
+        <h3>FDH Data Portal</h3>
+        <div class="meta">UvA/HvA Facilities &amp; Housing · 2026 – present</div>
+        <p>An internal web portal where staff of the UvA and HvA sign in with their Microsoft account, browse and filter budget and report data, and export it to Excel, in Dutch and English.</p>
+        <ul>
+          <li>Connected the portal to the client's Azure SQL data warehouse with Entra ID token authentication, so no passwords are stored.</li>
+          <li>Built an audit log that records every data export, with database migrations in Alembic.</li>
+          <li>Added Terraform checks and secret scanning to the GitLab CI/CD pipeline; the app deploys to Azure Web App.</li>
+          <li>Wrote unit tests with pytest and documented the Azure setup.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Azure</span><span class="tag">Entra ID</span><span class="tag">Azure SQL</span><span class="tag">Terraform</span><span class="tag">GitLab CI/CD</span><span class="tag">pytest</span>
+        </div>
+      </div>
+      <div class="media">
+        <!-- Replace with: <img class="shot" src="images/fdh-portal.png" alt="FDH Data Portal dataset page with filters"> -->
+        <div class="shot-placeholder">Screenshot: dataset page with filters<br>(images/fdh-portal.png, use fake data only)</div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <span class="badge">Team project</span>
+        <h3>Dutch Elections Results Platform</h3>
+        <div class="meta">HvA · 2025 – 2026</div>
+        <p>A platform that parses official Dutch election results from XML files into a MySQL database and shows them at national, provincial and polling-station level, with charts to compare regions and election years.</p>
+        <ul>
+          <li>Built the discussion forum end to end: a Spring Boot REST API for creating, editing and deleting posts, with author-only permissions, validation and pagination.</li>
+          <li>Added like/dislike reactions with a net score to rank posts, plus the Vue components that use the API.</li>
+          <li>Wrote JUnit tests for the forum services and controllers.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">Vue.js</span><span class="tag">TypeScript</span><span class="tag">REST API</span><span class="tag">JUnit</span>
+        </div>
+      </div>
+      <div class="media">
+        <!-- Replace with: <img class="shot" src="images/elections.png" alt="Election results comparison chart"> -->
+        <div class="shot-placeholder">Screenshot: results chart or forum page<br>(images/elections.png)</div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <span class="badge">Team project</span>
+        <h3>Game Webshop</h3>
+        <div class="meta">HvA · 2025</div>
+        <p>A webshop for games with a shopping cart, checkout through an external payment provider, and a customer dashboard.</p>
+        <ul>
+          <li>Built the order flow: a database transaction creates the order, the payment provider returns a transaction ID, and the backend checks the payment status when the customer returns.</li>
+          <li>Built the order history (API endpoints, SQL queries and the page), a profile page and a postcode lookup.</li>
+          <li>Wrote unit tests with Vitest.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Tailwind CSS</span><span class="tag">Vitest</span>
+        </div>
+      </div>
+      <div class="media">
+        <!-- Replace with: <img class="shot" src="images/webshop.png" alt="Game webshop order history"> -->
+        <div class="shot-placeholder">Screenshot: shop or order history<br>(images/webshop.png)</div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <span class="badge">Personal project</span>
+        <h3>Hair Salon Booking System</h3>
+        <div class="meta">2025</div>
+        <p>A booking website where customers make, change and cancel appointments and get email reminders. The salon manages its barbers and opening hours in an admin panel.</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="media">
+        <!-- Replace with: <img class="shot" src="images/salon.png" alt="Salon booking calendar"> -->
+        <div class="shot-placeholder">Screenshot: booking page or admin panel<br>(images/salon.png)</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill"><h4>Languages</h4><p>Java, TypeScript, JavaScript, Python, SQL, HTML/CSS</p></div>
+      <div class="skill"><h4>Frameworks</h4><p>Spring Boot, FastAPI, Vue.js, Node.js, Tailwind CSS</p></div>
+      <div class="skill"><h4>Cloud</h4><p>Microsoft Azure (Web App, Key Vault, Entra ID, Azure SQL), Azure CLI, Terraform</p></div>
+      <div class="skill"><h4>CI/CD &amp; DevOps</h4><p>GitLab CI/CD pipelines, Docker, secret scanning, automated tests</p></div>
+      <div class="skill"><h4>Databases</h4><p>MySQL, Azure SQL, SQLite, H2, SQLAlchemy, JPA, migrations</p></div>
+      <div class="skill"><h4>Way of working</h4><p>Git, merge requests &amp; code review, Scrum, unit testing, AI-assisted development (Claude Code)</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <div>
+        <p>I'm a Software Engineering student from Haarlem, currently following the Cloud Engineering profile at the HvA. I like backend work: designing APIs, getting data in and out of databases correctly, and making sure an app runs safely in the cloud.</p>
+        <p>Next to my studies I work as a security officer at a data centre, so I see every day why security and reliability matter.</p>
+        <p>Languages: Dutch (native), Turkish (fluent), English (fluent, Cambridge C1 Advanced).</p>
+      </div>
+      <div class="timeline">
+        <div><strong>Software Engineering (BSc)</strong><span>Amsterdam University of Applied Sciences · 2023 – 2028 (expected)</span></div>
+        <div><strong>Security Officer</strong><span>Workrate, data centre · Jun 2026 – present</span></div>
+        <div><strong>HAVO</strong><span>Lyceum Sancta Maria · graduated 2023</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm looking for a software or cloud internship from February 2027. Feel free to reach out.</p>
+    <div class="buttons">
+      <a class="btn primary" href="mailto:abdullahgulten023@gmail.com">abdullahgulten023@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/abdullah-g%C3%BClten-53874833b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Abdullah_Gulten_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
