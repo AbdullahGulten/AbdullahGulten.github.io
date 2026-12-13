@@ -63,6 +63,9 @@
   .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin-bottom: 22px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
   .project h3 { margin: 0 0 4px; font-size: 21px; }
   .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .code-link { margin: 14px 0 0; font-weight: 600; font-size: 15px; }
+  .code-link a { text-decoration: none; }
+  .code-link a:hover { text-decoration: underline; }
   .project p { margin: 0 0 10px; }
   .project ul { margin: 0 0 14px; padding-left: 18px; }
   .project li { margin-bottom: 4px; }
@@ -160,14 +163,14 @@
           <li>Built the discussion forum end to end: a Spring Boot REST API for creating, editing and deleting posts, with author-only permissions, validation and pagination.</li>
           <li>Added like/dislike reactions with a net score to rank posts, plus the Vue components that use the API.</li>
           <li>Wrote JUnit tests for the forum services and controllers.</li>
+          <li>Built the municipality results: parsing votes per municipality from the XML files and serving them through a REST endpoint.</li>
         </ul>
         <div class="tags">
           <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">Vue.js</span><span class="tag">TypeScript</span><span class="tag">REST API</span><span class="tag">JUnit</span>
         </div>
       </div>
       <div class="media">
-        <!-- Replace with: <img class="shot" src="images/elections.png" alt="Election results comparison chart"> -->
-        <div class="shot-placeholder">Screenshot: results chart or forum page<br>(images/elections.png)</div>
+        <img class="shot" src="images/elections.png" alt="Discussion forum with posts, like/dislike score and author-only edit and delete (demo data)" style="aspect-ratio: auto;" loading="lazy">
       </div>
     </article>
 
@@ -176,10 +179,10 @@
         <span class="badge">Team project</span>
         <h3>Game Webshop</h3>
         <div class="meta">HvA · 2025</div>
-        <p>A webshop for games with a shopping cart, checkout through an external payment provider, and a customer dashboard.</p>
+        <p>A team-built webshop for games with a shopping cart, checkout through an external payment provider, and a customer dashboard.</p>
         <ul>
-          <li>Built the order flow: a database transaction creates the order, the payment provider returns a transaction ID, and the backend checks the payment status when the customer returns.</li>
-          <li>Built the order history (API endpoints, SQL queries and the page), a profile page and a postcode lookup.</li>
+          <li>Built the order history: the API endpoint, the SQL queries that collect orders with their products, and the page in the customer dashboard.</li>
+          <li>Built the profile page (change e-mail and password, delete account), the address lookup by postcode through a third-party API, and the contact form.</li>
           <li>Wrote unit tests with Vitest.</li>
         </ul>
         <div class="tags">
@@ -187,8 +190,7 @@
         </div>
       </div>
       <div class="media">
-        <!-- Replace with: <img class="shot" src="images/webshop.png" alt="Game webshop order history"> -->
-        <div class="shot-placeholder">Screenshot: shop or order history<br>(images/webshop.png)</div>
+        <img class="shot" src="images/webshop.png" alt="Order history page in the customer dashboard (demo data)" loading="lazy">
       </div>
     </article>
 
@@ -197,10 +199,11 @@
         <span class="badge">Personal project</span>
         <h3>Hair Salon Booking System</h3>
         <div class="meta">2025</div>
-        <p>A booking website where customers make, change and cancel appointments and get email reminders. The salon manages its barbers and opening hours in an admin panel.</p>
+        <p>A booking website where customers pick a treatment and a free time slot, get a confirmation email with a calendar invite and a reminder, and can cancel online. The salon manages appointments, treatments, opening hours and subscriptions in an admin panel. Tested with Node's built-in test runner.</p>
         <div class="tags">
-          <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">HTML/CSS</span>
+          <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Nodemailer</span><span class="tag">HTML/CSS</span>
         </div>
+        <p class="code-link"><a href="https://github.com/AbdullahGulten/HairsalonApp" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
       </div>
       <div class="media">
         <!-- Replace with: <img class="shot" src="images/salon.png" alt="Salon booking calendar"> -->
@@ -234,7 +237,8 @@
         <p>Languages: Dutch (native), Turkish (fluent), English (fluent, Cambridge C1 Advanced).</p>
       </div>
       <div class="timeline">
-        <div><strong>Software Engineering (BSc)</strong><span>Amsterdam University of Applied Sciences · 2024 – 2029 (expected)</span></div>
+        <div><strong>Software Engineering (BSc)</strong><span>Amsterdam University of Applied Sciences · 2023 – 2028 (expected)</span></div>
+        <div><strong>Security Officer</strong><span>Workrate, data centre · Jun 2026 – present</span></div>
         <div><strong>HAVO</strong><span>Lyceum Sancta Maria · graduated 2023</span></div>
       </div>
     </div>
