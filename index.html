@@ -149,6 +149,27 @@
       </div>
     </article>
 
+    <article class="project" style="grid-template-columns: 1fr">
+      <div>
+        <span class="badge">Personal project</span>
+        <h3>AI School Planner</h3>
+        <div class="meta">2026</div>
+        <p>An n8n workflow that reads my school planning from a file and uses the Claude API to prepare for what is coming up: a practice test before an exam, a checklist before a deadline, or talking points before a sprint review.</p>
+        <ul>
+          <li>Runs on a schedule in Azure as a container that starts, does its work in about a minute and stops, so hosting costs close to nothing.</li>
+          <li>Deployed with Terraform. The API key is stored in Key Vault, and the container reads it with a managed identity.</li>
+          <li>Remembers what is done, so nothing is generated or paid for twice.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">n8n</span><span class="tag">Claude API</span><span class="tag">Docker</span><span class="tag">Azure Container Apps</span><span class="tag">Key Vault</span><span class="tag">Terraform</span>
+        </div>
+        <p class="code-link"><a href="https://github.com/AbdullahGulten/school-planner-n8n" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
+      </div>
+      <div class="media">
+        <a href="images/school-planner.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" src="images/school-planner.png" alt="The n8n workflow after a successful run: it reads the planning, picks a task per type of item, lets Claude write the result and saves it" style="aspect-ratio: auto; display: block;" loading="lazy"></a>
+      </div>
+    </article>
+
     <article class="project">
       <div>
         <span class="badge">Team project</span>
